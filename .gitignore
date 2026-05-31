@@ -27,4 +27,5 @@ firebase-debug.log
 
 
 venv-*/
-.env.examplelik-google-creds.json
+.env.example
+lik-google-creds.json
