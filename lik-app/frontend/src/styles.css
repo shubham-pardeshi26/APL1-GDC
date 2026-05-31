@@ -1,0 +1,205 @@
+:root {
+  font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+  --bg: #07070d;
+  --panel: #0f1118;
+  --panel-2: #161a26;
+  --accent: #d35a8e;
+  --accent-2: #4a90e2;
+  --text: #f3f4f8;
+  --muted: #8a93a8;
+  --border: #232838;
+  background: var(--bg);
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+
+.app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.brand {
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtle { color: var(--muted); font-size: 13px; }
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 6px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+  overflow-x: auto;
+}
+
+.tab {
+  flex: 1 0 auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.tab.active {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.row { display: flex; gap: 12px; align-items: center; }
+.row.center { justify-content: center; }
+.row.between { justify-content: space-between; }
+.col { display: flex; flex-direction: column; gap: 8px; }
+
+.btn {
+  background: var(--accent-2);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.mic {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle at 30% 30%, var(--accent), #6a2a52);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 8px 40px rgba(211, 90, 142, 0.35);
+}
+.mic.recording {
+  background: radial-gradient(circle at 30% 30%, #ff5b5b, #6e1818);
+  animation: pulse 1.1s infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.bubble {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.error { color: #ff7f7f; margin: 10px 0; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.metric {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+.metric h4 { margin: 0 0 6px; font-size: 12px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.metric .v { font-size: 22px; font-weight: 700; }
+
+.card-insurance {
+  background:
+    linear-gradient(135deg, rgba(211, 90, 142, 0.18), rgba(74, 144, 226, 0.18)),
+    var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 26px;
+  position: relative;
+  overflow: hidden;
+}
+.card-insurance::after {
+  content: "LIK";
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  font-size: 56px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.06);
+  letter-spacing: 0.08em;
+}
+.card-insurance .name { font-size: 22px; font-weight: 700; }
+.card-insurance .tier { font-size: 14px; color: var(--accent); letter-spacing: 0.16em; }
+
+.timeline {
+  border-left: 2px solid var(--border);
+  padding-left: 18px;
+  margin-left: 8px;
+}
+.timeline-item {
+  position: relative;
+  padding-bottom: 14px;
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+.timeline-item .date { color: var(--muted); font-size: 12px; }
+
+select, input[type="text"] {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+}

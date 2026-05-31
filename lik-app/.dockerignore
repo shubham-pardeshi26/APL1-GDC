@@ -1,0 +1,10 @@
+data/
+*.pyc
+__pycache__/
+.env
+.env.local
+node_modules/
+frontend/
+.firebase/
+firebase-debug.log
+.DS_Store
